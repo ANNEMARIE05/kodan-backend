@@ -33,10 +33,11 @@ export const app = express();
 
 // Configuration CORS stricte (jamais de wildcard * sur endpoints authentifiés)
 const originesAutorisees = (
-  process.env.CORS_ORIGIN ?? 'http://localhost:3000,http://localhost:5173'
+  process.env.CORS_ORIGIN ??
+  'https://kodan-lilac.vercel.app,http://localhost:3000,http://localhost:5173'
 )
   .split(',')
-  .map((o) => o.trim())
+  .map((o) => o.trim().replace(/\/+$/, ''))
   .filter(Boolean);
 
 app.use(
